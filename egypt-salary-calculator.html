@@ -1,0 +1,1203 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>حاسبة الراتب المصري | حساب الضريبة والتأمين والصافي</title>
+    <meta
+      name="description"
+      content="حاسبة الراتب المصري المجانية لعام 2026. احسب الراتب الإجمالي والصافي وضريبة كسب العمل والتأمين الاجتماعي وفق قانون 7/2024 وتأمينات 148/2019 مع تفصيل الشرائح الضريبية."
+    />
+    <meta
+      name="keywords"
+      content="حاسبة الراتب المصري, حساب الراتب الصافي, ضريبة كسب العمل مصر, التأمين الاجتماعي, راتب, شرائح الضريبة المصرية, أجر الاشتراك"
+    />
+    <meta name="author" content="حاسبة الراتب المصري" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0D6E6E" />
+    <meta name="language" content="Arabic" />
+    <meta name="geo.region" content="EG" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_EG" />
+    <meta
+      property="og:title"
+      content="حاسبة الراتب المصري | حساب الضريبة والتأمين والصافي"
+    />
+    <meta
+      property="og:description"
+      content="أداة مجانية لحساب الراتب الإجمالي والصافي وضريبة كسب العمل والتأمين الاجتماعي في مصر مع تفصيل الشرائح والنسب."
+    />
+    <meta property="og:site_name" content="حاسبة الراتب المصري" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="حاسبة الراتب المصري" />
+    <meta
+      name="twitter:description"
+      content="احسب الراتب الإجمالي والصافي والضريبة والتأمين في مصر وفق أحدث القوانين لعام 2026."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "حاسبة الراتب المصري",
+        "description": "حاسبة مجانية لحساب الراتب الإجمالي والصافي وضريبة كسب العمل والتأمين الاجتماعي في مصر وفق قوانين 2026.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "ar-EG",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "EGP"
+        }
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f1f5f9;
+        --bg-accent: #e8f4f4;
+        --surface: #ffffff;
+        --surface-2: #f8fafc;
+        --ink: #0f172a;
+        --muted: #64748b;
+        --line: #e2e8f0;
+        --line-strong: #cbd5e1;
+        --primary: #0d6e6e;
+        --primary-light: #14a3a3;
+        --primary-dark: #0a5555;
+        --primary-soft: rgba(13, 110, 110, 0.08);
+        --accent: #b45309;
+        --accent-soft: rgba(180, 83, 9, 0.09);
+        --danger-soft: rgba(220, 38, 38, 0.07);
+        --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+        --shadow:
+          0 4px 6px -1px rgba(15, 23, 42, 0.06),
+          0 10px 24px -4px rgba(15, 23, 42, 0.08);
+        --shadow-lg: 0 20px 40px -12px rgba(15, 23, 42, 0.12);
+        --radius: 16px;
+        --radius-sm: 10px;
+        --radius-xs: 8px;
+        --font: "Cairo", system-ui, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        direction: rtl;
+        scroll-behavior: smooth;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        direction: rtl;
+        text-align: start;
+        font-family: var(--font);
+        color: var(--ink);
+        min-height: 100vh;
+        background:
+          radial-gradient(
+            ellipse 80% 50% at 50% -20%,
+            rgba(13, 110, 110, 0.12),
+            transparent
+          ),
+          radial-gradient(
+            ellipse 60% 40% at 100% 100%,
+            rgba(180, 83, 9, 0.06),
+            transparent
+          ),
+          var(--bg);
+        padding: 32px 16px 64px;
+        line-height: 1.6;
+      }
+      .wrap {
+        max-width: 960px;
+        margin: 0 auto;
+      }
+
+      /* Header */
+      header {
+        text-align: center;
+        margin-bottom: 36px;
+        animation: fadeUp 0.5s ease both;
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--primary-dark);
+        background: var(--primary-soft);
+        border: 1px solid rgba(13, 110, 110, 0.15);
+        padding: 6px 16px;
+        border-radius: 999px;
+        margin-bottom: 16px;
+      }
+      .eyebrow .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex-shrink: 0;
+      }
+      h1 {
+        font-size: clamp(28px, 5vw, 42px);
+        font-weight: 900;
+        margin: 0 0 12px;
+        color: var(--ink);
+        line-height: 1.25;
+      }
+      h1 span {
+        color: var(--primary);
+      }
+      header p {
+        color: var(--muted);
+        font-size: 15px;
+        margin: 0 auto;
+        max-width: 580px;
+        line-height: 1.8;
+        font-weight: 500;
+      }
+
+      /* Mode tabs */
+      .modes {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 6px;
+        margin-bottom: 20px;
+        box-shadow: var(--shadow-sm);
+        animation: fadeUp 0.5s 0.08s ease both;
+      }
+      .mode-btn {
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        padding: 14px 10px;
+        border-radius: var(--radius-sm);
+        font-family: var(--font);
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--muted);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        transition: all 0.2s ease;
+      }
+      .mode-btn small {
+        font-weight: 600;
+        font-size: 10.5px;
+        opacity: 0.7;
+        direction: ltr;
+        unicode-bidi: isolate;
+        letter-spacing: 0.3px;
+        text-transform: uppercase;
+      }
+      .mode-btn:hover:not(.active) {
+        background: var(--surface-2);
+        color: var(--ink);
+      }
+      .mode-btn.active {
+        background: var(--primary);
+        color: #fff;
+        box-shadow: 0 4px 12px rgba(13, 110, 110, 0.3);
+      }
+      .mode-btn.active small {
+        opacity: 0.85;
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      /* Input panel */
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 28px;
+        box-shadow: var(--shadow);
+        margin-bottom: 20px;
+        animation: fadeUp 0.5s 0.16s ease both;
+      }
+      .panel-head {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        margin-bottom: 22px;
+      }
+      .panel-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: var(--primary-soft);
+        border: 1px solid rgba(13, 110, 110, 0.12);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        flex-shrink: 0;
+      }
+      .panel h2 {
+        margin: 0 0 4px;
+        font-size: 17px;
+        font-weight: 800;
+      }
+      .panel .hint {
+        color: var(--muted);
+        font-size: 13.5px;
+        margin: 0;
+        line-height: 1.7;
+        font-weight: 500;
+      }
+
+      .input-row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: flex-end;
+      }
+      .field {
+        flex: 1 1 240px;
+      }
+      .field label {
+        display: block;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--muted);
+        margin-bottom: 8px;
+        text-align: start;
+      }
+      .input-wrap {
+        position: relative;
+      }
+      .field input[type="number"] {
+        width: 100%;
+        padding: 8px 14px;
+        border-radius: var(--radius-sm);
+        border: 1.5px solid var(--line-strong);
+        font-size: 20px;
+        font-family: var(--font);
+        font-weight: 800;
+        background: var(--surface-2);
+        color: var(--ink);
+        text-align: end;
+        direction: ltr;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s,
+          background 0.2s;
+        font-variant-numeric: tabular-nums;
+        -moz-appearance: textfield;
+        appearance: textfield;
+      }
+      .field input[type="number"]::-webkit-outer-spin-button,
+      .field input[type="number"]::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+      .field input[type="number"]:focus {
+        outline: none;
+        border-color: var(--primary);
+        background: #fff;
+        box-shadow: 0 0 0 4px rgba(13, 110, 110, 0.12);
+      }
+      .field input[type="number"]::placeholder {
+        color: #94a3b8;
+        font-weight: 600;
+        font-size: 15px;
+      }
+
+      .toggle {
+        display: flex;
+        border: 1.5px solid var(--line-strong);
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+        background: var(--surface-2);
+        padding: 4px;
+        gap: 4px;
+      }
+      .toggle button {
+        border: none;
+        background: transparent;
+        padding: 10px 20px;
+        cursor: pointer;
+        font-family: var(--font);
+        font-weight: 700;
+        font-size: 13px;
+        color: var(--muted);
+        border-radius: var(--radius-xs);
+        transition: all 0.18s ease;
+      }
+      .toggle button.active {
+        background: var(--surface);
+        color: var(--primary-dark);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .calc-btn {
+        margin-top: 20px;
+        width: 100%;
+        padding: 15px;
+        border: none;
+        border-radius: var(--radius-sm);
+        background: linear-gradient(
+          135deg,
+          var(--primary-light) 0%,
+          var(--primary-dark) 100%
+        );
+        color: #fff;
+        font-family: var(--font);
+        font-weight: 800;
+        font-size: 15.5px;
+        cursor: pointer;
+        box-shadow: 0 6px 20px rgba(13, 110, 110, 0.32);
+        transition: box-shadow 0.15s ease;
+      }
+      .calc-btn:hover {
+        box-shadow: 0 8px 24px rgba(13, 110, 110, 0.4);
+      }
+
+      /* Alerts */
+      .explain,
+      .ambiguous {
+        border-radius: var(--radius-sm);
+        padding: 16px 18px;
+        font-size: 13.5px;
+        line-height: 1.85;
+        font-weight: 500;
+        margin-bottom: 20px;
+        display: none;
+      }
+      .explain {
+        background: var(--primary-soft);
+        border: 1px solid rgba(13, 110, 110, 0.18);
+        color: var(--primary-dark);
+      }
+      .explain.show {
+        display: block;
+        animation: fadeUp 0.35s ease both;
+      }
+      .explain b {
+        font-weight: 800;
+      }
+      .ambiguous {
+        background: var(--accent-soft);
+        border: 1px solid rgba(180, 83, 9, 0.25);
+        color: #78350f;
+      }
+
+      /* Results */
+      #results {
+        display: none;
+      }
+      #results.show {
+        display: block;
+        animation: fadeUp 0.4s ease both;
+      }
+
+      .result-hero {
+        background: linear-gradient(
+          135deg,
+          var(--primary-dark) 0%,
+          var(--primary) 55%,
+          var(--primary-light) 100%
+        );
+        border-radius: var(--radius);
+        padding: 28px 32px;
+        color: #fff;
+        text-align: center;
+        margin-bottom: 20px;
+        box-shadow: var(--shadow-lg);
+        position: relative;
+        overflow: hidden;
+      }
+      .result-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at 80% 20%,
+          rgba(255, 255, 255, 0.12),
+          transparent 50%
+        );
+        pointer-events: none;
+      }
+      .result-hero .label {
+        font-size: 13px;
+        font-weight: 700;
+        opacity: 0.85;
+        margin-bottom: 6px;
+        position: relative;
+      }
+      .result-hero .amount {
+        font-size: clamp(32px, 6vw, 48px);
+        font-weight: 900;
+        direction: ltr;
+        font-variant-numeric: tabular-nums;
+        position: relative;
+        line-height: 1.1;
+      }
+      .result-hero .amount span {
+        font-size: 18px;
+        font-weight: 700;
+        opacity: 0.8;
+        margin-inline-start: 8px;
+      }
+
+      .slip {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        margin-bottom: 20px;
+      }
+      .slip-title {
+        padding: 16px 24px;
+        font-size: 14px;
+        font-weight: 800;
+        border-bottom: 1px solid var(--line);
+        background: var(--surface-2);
+        color: var(--muted);
+      }
+      .slip-rows {
+        padding: 4px 0;
+      }
+      .slip-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding: 14px 24px;
+        border-bottom: 1px solid var(--line);
+        font-size: 14px;
+        transition: background 0.15s;
+      }
+      .slip-row:last-child {
+        border-bottom: none;
+      }
+      .slip-row:hover {
+        background: var(--surface-2);
+      }
+      .slip-row .k {
+        color: var(--ink);
+        font-weight: 700;
+        text-align: start;
+      }
+      .slip-row .k small {
+        display: block;
+        font-weight: 500;
+        font-size: 11.5px;
+        color: var(--muted);
+        margin-top: 3px;
+      }
+      .slip-row .v {
+        font-weight: 800;
+        font-size: 15px;
+        direction: ltr;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+        padding: 4px 10px;
+        border-radius: 6px;
+        background: var(--surface-2);
+      }
+      .slip-row.total {
+        background: var(--primary-soft);
+        border-top: 2px solid rgba(13, 110, 110, 0.15);
+      }
+      .slip-row.total .k {
+        color: var(--primary-dark);
+        font-size: 15px;
+      }
+      .slip-row.total .v {
+        background: var(--primary);
+        color: #fff;
+        font-size: 17px;
+        padding: 6px 14px;
+      }
+      .slip-row.deduct .v {
+        color: #dc2626;
+        background: var(--danger-soft);
+      }
+      .slip-row.deduct .v::before {
+        content: "- ";
+      }
+      .slip-row.sub .k {
+        padding-inline-start: 12px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .slip-row.sub .v {
+        color: var(--muted);
+        font-weight: 700;
+        font-size: 13.5px;
+      }
+
+      /* Stats */
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+      .stat {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+        padding: 18px 14px;
+        box-shadow: var(--shadow-sm);
+        border-top: 3px solid var(--primary);
+        direction: rtl;
+        text-align: start;
+        transition: box-shadow 0.15s;
+      }
+      .stat.brass {
+        border-top-color: var(--accent);
+      }
+      .stat .n {
+        font-size: 20px;
+        font-weight: 900;
+        color: var(--primary-dark);
+        font-variant-numeric: tabular-nums;
+        line-height: 1.2;
+        unicode-bidi: isolate;
+      }
+      .stat .n[dir="ltr"] {
+        direction: ltr;
+        text-align: start;
+      }
+      .stat.brass .n {
+        color: var(--accent);
+      }
+      .stat .l {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 6px;
+        font-weight: 600;
+        line-height: 1.5;
+        text-align: start;
+      }
+
+      /* Tables */
+      .table-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 24px;
+        box-shadow: var(--shadow-sm);
+        margin-bottom: 20px;
+      }
+      .table-card h3 {
+        margin: 0 0 4px;
+        font-size: 15px;
+        font-weight: 800;
+      }
+      .table-card .hint {
+        color: var(--muted);
+        font-size: 12.5px;
+        margin: 0 0 16px;
+        font-weight: 500;
+      }
+      .table-wrap {
+        overflow-x: auto;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--line);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      th {
+        text-align: start;
+        color: var(--muted);
+        font-weight: 700;
+        padding: 11px 14px;
+        border-bottom: 2px solid var(--line);
+        font-size: 12px;
+        background: var(--surface-2);
+        white-space: nowrap;
+      }
+      td {
+        padding: 11px 14px;
+        border-bottom: 1px solid var(--line);
+      }
+      th:first-child,
+      td:first-child {
+        font-family: var(--font);
+        text-align: start;
+        font-weight: 600;
+      }
+      th:not(:first-child),
+      td:not(:first-child) {
+        direction: ltr;
+        text-align: end;
+        unicode-bidi: isolate;
+        font-variant-numeric: tabular-nums;
+        font-weight: 700;
+      }
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+      tr.zero td {
+        color: #94a3b8;
+      }
+      tr.active-row td {
+        background: var(--primary-soft);
+        color: var(--primary-dark);
+      }
+      tr.active-row td:first-child {
+        font-weight: 800;
+      }
+      tfoot td {
+        font-weight: 800;
+        border-bottom: none;
+        border-top: 2px solid var(--line);
+        background: var(--surface-2);
+      }
+
+      .note {
+        font-size: 12px;
+        color: var(--muted);
+        text-align: center;
+        margin-top: 32px;
+        line-height: 1.9;
+        font-weight: 500;
+        padding: 16px 20px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+      }
+
+      @media (max-width: 900px) {
+        .stats {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 600px) {
+        body {
+          padding: 20px 12px 48px;
+        }
+        .modes {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .panel {
+          padding: 20px 18px;
+        }
+        .result-hero {
+          padding: 22px 20px;
+        }
+        .slip-row {
+          padding: 12px 16px;
+        }
+        .table-card {
+          padding: 18px 14px;
+        }
+        .stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="eyebrow">
+          <span class="dot"></span> تأمينات 148/2019 · ضرائب 7/2024 · تحديث
+          يناير 2026
+        </div>
+        <h1>حاسبة <span>الراتب المصري</span></h1>
+        <p>
+          أدخل أي قيمة معروفة لديك - الإجمالي، الصافي، الضريبة، أو التأمين -
+          وستُحلَّل بقية التفاصيل: الشرائح، النسب، وحصة كل طرف.
+        </p>
+      </header>
+
+      <div class="modes" id="modes">
+        <button class="mode-btn active" data-mode="gross">
+          الإجمالي<small>Gross</small>
+        </button>
+        <button class="mode-btn" data-mode="net">
+          الصافي<small>Net</small>
+        </button>
+        <button class="mode-btn" data-mode="tax">
+          الضريبة<small>Tax</small>
+        </button>
+        <button class="mode-btn" data-mode="insurance">
+          التأمين<small>Insurance</small>
+        </button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-icon">💰</div>
+          <div>
+            <h2 id="panelTitle">الراتب الإجمالي</h2>
+            <p class="hint" id="panelHint">
+              الراتب قبل أي خصومات - كما هو منصوص عليه في العقد.
+            </p>
+          </div>
+        </div>
+
+        <div class="input-row">
+          <div class="field">
+            <label id="fieldLabel">المبلغ بالجنيه المصري</label>
+            <div class="input-wrap">
+              <input type="number" id="amountInput" placeholder="20,000" />
+            </div>
+          </div>
+          <div class="toggle" id="periodToggle">
+            <button data-period="monthly" class="active">شهري</button>
+            <button data-period="yearly">سنوي</button>
+          </div>
+        </div>
+
+        <button class="calc-btn" id="calcBtn">احسب التفاصيل</button>
+      </div>
+
+      <div class="explain" id="explainBox"></div>
+      <div class="ambiguous" id="ambiguousBox" style="display: none"></div>
+
+      <div id="results">
+        <div class="result-hero">
+          <div class="label" id="slipTopLabel">الراتب الإجمالي الشهري</div>
+          <div class="amount" id="slipTopAmount">0 <span>ج.م</span></div>
+        </div>
+
+        <div class="slip">
+          <div class="slip-title">تفاصيل الاستقطاعات والصافي</div>
+          <div class="slip-rows" id="slipRows"></div>
+        </div>
+
+        <div class="stats" id="statsGrid"></div>
+
+        <div class="table-card">
+          <h3>تفصيل شرائح ضريبة كسب العمل (سنويًا)</h3>
+          <p class="hint">
+            تُحتسب الضريبة تصاعديًا - ولكل شريحة نسبتها على الجزء الخاضع لها
+            فقط.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الشريحة</th>
+                  <th>النسبة</th>
+                  <th>المبلغ الخاضع</th>
+                  <th>الضريبة</th>
+                </tr>
+              </thead>
+              <tbody id="bracketBody"></tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="3">الإجمالي</td>
+                  <td id="bracketTotal">0</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <h3>مقارنة شهري / سنوي</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>البند</th>
+                  <th>شهري</th>
+                  <th>سنوي</th>
+                </tr>
+              </thead>
+              <tbody id="compareBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <p class="note">
+        الأرقام مبنية على الحدين الأدنى والأقصى لأجر الاشتراك (2,700 - 16,700
+        ج.م) المعمول بهما من 1 يناير 2026، ونسب تأمين 11% (عامل) + 18.75% (صاحب
+        عمل)، وشرائح ضريبة كسب العمل وفق قانون 7 لسنة 2024 مع إعفاء شخصي سنوي
+        20,000 ج.م. هذه الأداة للتوضيح والتخطيط فقط وليست استشارة ضريبية رسمية -
+        والقيم قابلة للتغيير بقرارات لاحقة.
+      </p>
+    </div>
+
+    <script>
+      const INS_MIN = 2700;
+      const INS_MAX = 16700;
+      const EMP_RATE = 0.11;
+      const ER_RATE = 0.1875;
+      const EXEMPTION = 20000;
+
+      const BRACKETS = [
+        { upto: 40000, rate: 0, label: "0 - 40,000" },
+        { upto: 55000, rate: 0.1, label: "40,001 - 55,000" },
+        { upto: 70000, rate: 0.15, label: "55,001 - 70,000" },
+        { upto: 200000, rate: 0.2, label: "70,001 - 200,000" },
+        { upto: 400000, rate: 0.225, label: "200,001 - 400,000" },
+        { upto: 1200000, rate: 0.25, label: "400,001 - 1,200,000" },
+        { upto: Infinity, rate: 0.275, label: "أكثر من 1,200,000" },
+      ];
+
+      function insuranceWageMonthly(grossMonthly) {
+        if (grossMonthly <= INS_MIN) return grossMonthly;
+        return Math.min(grossMonthly, INS_MAX);
+      }
+
+      function taxBracketBreakdown(base) {
+        let rows = [],
+          prev = 0,
+          total = 0;
+        for (const b of BRACKETS) {
+          const cap = Math.min(base, b.upto);
+          const taxable = Math.max(0, cap - prev);
+          const tax = taxable * b.rate;
+          rows.push({
+            label: b.label,
+            rate: b.rate,
+            taxable,
+            tax,
+            active: taxable > 0,
+          });
+          total += tax;
+          prev = b.upto;
+          if (base <= b.upto) break;
+        }
+        return { rows, total };
+      }
+
+      function computeFromGrossMonthly(grossMonthly) {
+        const g = Math.max(0, grossMonthly);
+        const insWage = insuranceWageMonthly(g);
+        const insEmployeeM = insWage * EMP_RATE;
+        const insEmployerM = insWage * ER_RATE;
+        const grossAnnual = g * 12;
+        const insEmployeeA = insEmployeeM * 12;
+        const insEmployerA = insEmployerM * 12;
+        const taxBase = Math.max(0, grossAnnual - insEmployeeA - EXEMPTION);
+        const bracketInfo = taxBracketBreakdown(taxBase);
+        const taxAnnual = bracketInfo.total;
+        const taxMonthly = taxAnnual / 12;
+        const netMonthly = g - insEmployeeM - taxMonthly;
+        const netAnnual = grossAnnual - insEmployeeA - taxAnnual;
+        return {
+          grossMonthly: g,
+          grossAnnual,
+          insWage,
+          insEmployeeM,
+          insEmployeeA,
+          insEmployerM,
+          insEmployerA,
+          taxBase,
+          taxAnnual,
+          taxMonthly,
+          netMonthly,
+          netAnnual,
+          bracketInfo,
+          atInsuranceCap: insWage >= INS_MAX - 0.001,
+          atTopTaxBracket: taxBase > 1200000,
+        };
+      }
+
+      function grossFromNet(targetNetMonthly) {
+        let lo = 0,
+          hi = Math.max(targetNetMonthly * 3, targetNetMonthly + 2000000);
+        for (let i = 0; i < 80; i++) {
+          const mid = (lo + hi) / 2;
+          const net = computeFromGrossMonthly(mid).netMonthly;
+          if (net < targetNetMonthly) lo = mid;
+          else hi = mid;
+        }
+        return (lo + hi) / 2;
+      }
+
+      function grossFromTaxAnnual(targetTaxAnnual) {
+        let lo = 0,
+          hi = Math.max(targetTaxAnnual * 6, targetTaxAnnual + 5000000);
+        for (let i = 0; i < 80; i++) {
+          const mid = (lo + hi) / 2;
+          const t = computeFromGrossMonthly(mid).taxAnnual;
+          if (t < targetTaxAnnual) lo = mid;
+          else hi = mid;
+        }
+        return (lo + hi) / 2;
+      }
+
+      function grossFromInsuranceEmployeeMonthly(targetInsEmployeeM) {
+        const capInsM = INS_MAX * EMP_RATE;
+        if (targetInsEmployeeM >= capInsM - 0.5) {
+          return { ambiguous: true, minGross: INS_MAX };
+        }
+        return { ambiguous: false, gross: targetInsEmployeeM / EMP_RATE };
+      }
+
+      function fmt(n) {
+        return Math.round(n).toLocaleString("en-US");
+      }
+      function pct(n) {
+        return (
+          (n * 100).toLocaleString("en-US", { maximumFractionDigits: 1 }) + "%"
+        );
+      }
+
+      let mode = "gross";
+      let period = "monthly";
+
+      const panelIcons = { gross: "💰", net: "💵", tax: "📋", insurance: "🛡️" };
+
+      const panelText = {
+        gross: {
+          title: "الراتب الإجمالي",
+          hint: "الراتب قبل أي خصومات - كما هو منصوص عليه في العقد.",
+          fieldLabel: "الراتب الإجمالي بالجنيه المصري",
+          placeholder: "20000",
+        },
+        net: {
+          title: "الراتب الصافي",
+          hint: "المبلغ الذي يصلك فعليًا إلى حسابك بعد خصم التأمين والضريبة. سيتم إعادة الحساب عكسيًا لاستنتاج الإجمالي.",
+          fieldLabel: "الراتب الصافي بالجنيه المصري",
+          placeholder: "15500",
+        },
+        tax: {
+          title: "قيمة الضريبة",
+          hint: "قيمة ضريبة كسب العمل المخصومة، وسيُستنتج منها بقية التفاصيل.",
+          fieldLabel: "قيمة الضريبة بالجنيه المصري",
+          placeholder: "2445",
+        },
+        insurance: {
+          title: "قيمة التأمين",
+          hint: "حصة العامل من التأمين الاجتماعي المخصومة من الراتب - 11% من أجر الاشتراك.",
+          fieldLabel: "حصة العامل في التأمين بالجنيه المصري",
+          placeholder: "1430",
+        },
+      };
+
+      const modesEl = document.getElementById("modes");
+      const amountInput = document.getElementById("amountInput");
+      const periodToggle = document.getElementById("periodToggle");
+      const calcBtn = document.getElementById("calcBtn");
+      const explainBox = document.getElementById("explainBox");
+      const ambiguousBox = document.getElementById("ambiguousBox");
+      const resultsEl = document.getElementById("results");
+
+      modesEl.addEventListener("click", (e) => {
+        const btn = e.target.closest(".mode-btn");
+        if (!btn) return;
+        mode = btn.dataset.mode;
+        [...modesEl.children].forEach((b) =>
+          b.classList.toggle("active", b === btn),
+        );
+        const t = panelText[mode];
+        document.getElementById("panelTitle").textContent = t.title;
+        document.getElementById("panelHint").textContent = t.hint;
+        document.getElementById("fieldLabel").textContent = t.fieldLabel;
+        document.querySelector(".panel-icon").textContent = panelIcons[mode];
+        amountInput.placeholder = t.placeholder;
+        resultsEl.classList.remove("show");
+        ambiguousBox.style.display = "none";
+        explainBox.classList.remove("show");
+      });
+
+      periodToggle.addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        period = btn.dataset.period;
+        [...periodToggle.children].forEach((b) =>
+          b.classList.toggle("active", b === btn),
+        );
+      });
+
+      calcBtn.addEventListener("click", runCalculation);
+      amountInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") runCalculation();
+      });
+
+      function runCalculation() {
+        const raw = parseFloat(amountInput.value);
+        if (!raw || raw <= 0) {
+          amountInput.focus();
+          return;
+        }
+
+        ambiguousBox.style.display = "none";
+        let result,
+          explainHTML = "";
+
+        if (mode === "gross") {
+          const monthly = period === "yearly" ? raw / 12 : raw;
+          result = computeFromGrossMonthly(monthly);
+          explainHTML = `بناءً على <b>الإجمالي</b> المُدخل: تم احتساب التأمين (بحد أقصى ${fmt(INS_MAX)} ج.م لأجر الاشتراك)، ثم الضريبة التصاعدية على الباقي بعد خصم الإعفاء الشخصي (${fmt(EXEMPTION)} ج.م سنويًا)، وطرحها للوصول إلى الصافي.`;
+        } else if (mode === "net") {
+          const targetNetMonthly = period === "yearly" ? raw / 12 : raw;
+          result = computeFromGrossMonthly(grossFromNet(targetNetMonthly));
+          explainHTML = `بناءً على <b>الصافي</b> المُدخل (المبلغ الذي يصلك فعليًا): تمت إعادة الحساب عكسيًا حتى استُنتج الإجمالي الذي بعد خصم التأمين والضريبة يعطي نفس الصافي تمامًا.`;
+        } else if (mode === "tax") {
+          const targetTaxAnnual = period === "yearly" ? raw : raw * 12;
+          if (targetTaxAnnual <= 0.5) {
+            ambiguousBox.style.display = "block";
+            ambiguousBox.textContent =
+              "الضريبة مساوية للصفر تعني أن الوعاء الضريبي لديك 40,000 جنيه سنويًا أو أقل - وهذا يتحقق مع نطاق واسع من الرواتب (خصوصًا إذا لم يبلغ التأمين سقفه)، لذا لا يمكن تحديد راتب واحد بدقة دون معرفة الصافي أو الإجمالي.";
+            resultsEl.classList.remove("show");
+            return;
+          }
+          result = computeFromGrossMonthly(grossFromTaxAnnual(targetTaxAnnual));
+          explainHTML = `بناءً على <b>قيمة الضريبة</b> المُدخلة: تم استنتاج الإجمالي الذي يعطي نفس قيمة الضريبة بعد تطبيق الشرائح التصاعدية والإعفاء الشخصي، وبُنيت عليه بقية الأرقام.`;
+        } else if (mode === "insurance") {
+          const targetInsM = period === "yearly" ? raw / 12 : raw;
+          const r = grossFromInsuranceEmployeeMonthly(targetInsM);
+          if (r.ambiguous) {
+            ambiguousBox.style.display = "block";
+            ambiguousBox.innerHTML = `قيمة التأمين المُدخلة (≈ ${fmt(targetInsM)} ج.م/شهر) بلغت سقفها الأقصى (${fmt(INS_MAX * EMP_RATE)} ج.م). وهذا يعني أن راتبك <b>16,700 جنيه أو أكثر</b> - أي راتب في هذا النطاق يعطي نفس قيمة التأمين، لذا لا يمكن تحديد رقم واحد بدقة. سيُعرض تحليل افتراضي على أساس الحد الأدنى (16,700 ج.م) كمثال توضيحي:`;
+            result = computeFromGrossMonthly(INS_MAX);
+          } else {
+            result = computeFromGrossMonthly(r.gross);
+          }
+          explainHTML = `بناءً على <b>حصتك في التأمين</b> المُدخلة (11% من أجر الاشتراك): تم قسمتها على 0.11 لاستنتاج أجر الاشتراك، والذي يكون في الحالة المعتادة هو راتبك الإجمالي (ما دام دون سقف ${fmt(INS_MAX)} ج.م).`;
+        }
+
+        explainBox.innerHTML = explainHTML;
+        explainBox.classList.add("show");
+        render(result);
+      }
+
+      function render(r) {
+        document.getElementById("slipTopLabel").textContent =
+          "الراتب الإجمالي الشهري";
+        document.getElementById("slipTopAmount").innerHTML =
+          `${fmt(r.grossMonthly)} <span>ج.م</span>`;
+
+        const rows = [
+          {
+            k: "حصة العامل في التأمين",
+            sub: `${pct(EMP_RATE)} من ${fmt(r.insWage)} ج.م`,
+            v: r.insEmployeeM,
+            cls: "deduct",
+          },
+          {
+            k: "ضريبة كسب العمل",
+            sub: "بعد الإعفاء الشخصي والشرائح",
+            v: r.taxMonthly,
+            cls: "deduct",
+          },
+          { k: "الراتب الصافي", v: r.netMonthly, cls: "total" },
+          {
+            k: "حصة صاحب العمل في التأمين",
+            sub: "معلومة إضافية - لا تُخصم منك",
+            v: r.insEmployerM,
+            cls: "sub",
+          },
+        ];
+        document.getElementById("slipRows").innerHTML = rows
+          .map(
+            (row) => `
+    <div class="slip-row ${row.cls || ""}">
+      <div class="k">${row.k}${row.sub ? `<small>${row.sub}</small>` : ""}</div>
+      <div class="v">${fmt(row.v)}</div>
+    </div>
+  `,
+          )
+          .join("");
+
+        const totalDeductionRate =
+          (r.insEmployeeM + r.taxMonthly) / (r.grossMonthly || 1);
+        const effectiveTaxRate =
+          r.grossAnnual > 0 ? r.taxAnnual / r.grossAnnual : 0;
+        const netRate = r.grossMonthly > 0 ? r.netMonthly / r.grossMonthly : 0;
+        const stats = [
+          {
+            n: pct(EMP_RATE),
+            l: "نسبة التأمين من أجر الاشتراك",
+            numeric: true,
+          },
+          {
+            n: pct(effectiveTaxRate),
+            l: "نسبة الضريبة الفعلية من الإجمالي السنوي",
+            numeric: true,
+          },
+          {
+            n: pct(totalDeductionRate),
+            l: "نسبة إجمالي الاستقطاعات",
+            brass: true,
+            numeric: true,
+          },
+          { n: pct(netRate), l: "نسبة الصافي من الإجمالي", numeric: true },
+          {
+            n: r.atInsuranceCap ? "نعم" : "لا",
+            l: "هل بلغ الراتب سقف التأمين (16,700)؟",
+          },
+          {
+            n: r.atTopTaxBracket ? "نعم" : "لا",
+            l: "هل دخلت الشريحة الضريبية الأعلى (27.5%)؟",
+          },
+        ];
+        document.getElementById("statsGrid").innerHTML = stats
+          .map(
+            (s) => `
+    <div class="stat ${s.brass ? "brass" : ""}">
+      <div class="n" dir="rtl">${s.n}</div>
+      <div class="l">${s.l}</div>
+    </div>
+  `,
+          )
+          .join("");
+
+        document.getElementById("bracketBody").innerHTML = r.bracketInfo.rows
+          .map(
+            (row) => `
+    <tr class="${row.active ? "active-row" : "zero"}">
+      <td>${row.label}</td>
+      <td>${pct(row.rate)}</td>
+      <td>${fmt(row.taxable)}</td>
+      <td>${fmt(row.tax)}</td>
+    </tr>
+  `,
+          )
+          .join("");
+        document.getElementById("bracketTotal").textContent = fmt(
+          r.bracketInfo.total,
+        );
+
+        const compareRows = [
+          ["الإجمالي", r.grossMonthly, r.grossAnnual],
+          ["أجر الاشتراك التأميني", r.insWage, r.insWage * 12],
+          ["حصة العامل بالتأمين", r.insEmployeeM, r.insEmployeeA],
+          ["حصة صاحب العمل بالتأمين", r.insEmployerM, r.insEmployerA],
+          ["الوعاء الضريبي", r.taxBase / 12, r.taxBase],
+          ["الضريبة", r.taxMonthly, r.taxAnnual],
+          ["الصافي", r.netMonthly, r.netAnnual],
+        ];
+        document.getElementById("compareBody").innerHTML = compareRows
+          .map(
+            ([k, m, y]) => `
+    <tr><td>${k}</td><td>${fmt(m)}</td><td>${fmt(y)}</td></tr>
+  `,
+          )
+          .join("");
+
+        resultsEl.classList.add("show");
+        resultsEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    </script>
+  </body>
+</html>
